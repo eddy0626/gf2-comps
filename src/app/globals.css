@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pretendard 폰트 */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+@layer base {
+  :root {
+    --background: 9 9 11;
+    --foreground: 244 244 245;
+    --card: 24 24 27;
+    --card-foreground: 244 244 245;
+    --border: 39 39 42;
+    --input: 39 39 42;
+    --ring: 245 158 11;
+    --primary: 245 158 11;
+    --primary-foreground: 9 9 11;
+    --secondary: 39 39 42;
+    --secondary-foreground: 244 244 245;
+    --muted: 39 39 42;
+    --muted-foreground: 161 161 170;
+    --accent: 39 39 42;
+    --accent-foreground: 244 244 245;
+    --destructive: 239 68 68;
+    --destructive-foreground: 244 244 245;
+    --success: 34 197 94;
+    --warning: 245 158 11;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+      Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR',
+      'Malgun Gothic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+  }
+}
+
+@layer components {
+  /* 커스텀 스크롤바 */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgb(24, 24, 27);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgb(63, 63, 70);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgb(82, 82, 91);
+  }
+
+  /* 카드 호버 효과 */
+  .card-hover {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-lg shadow-black/20;
+  }
+
+  /* 글래스모피즘 효과 */
+  .glass {
+    @apply bg-zinc-900/80 backdrop-blur-sm border border-zinc-800;
+  }
+
+  /* 그라디언트 텍스트 */
+  .gradient-text {
+    @apply bg-gradient-to-r from-amber-400 to-amber-600 bg-clip-text text-transparent;
+  }
+
+  /* 투표 버튼 */
+  .vote-btn {
+    @apply flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-200;
+  }
+
+  .vote-btn:active {
+    @apply scale-95;
+  }
+
+  /* 드래그 오버레이 */
+  .drag-overlay {
+    @apply opacity-80 shadow-2xl shadow-amber-500/20 scale-105;
+  }
+
+  /* 빈 슬롯 */
+  .empty-slot {
+    @apply border-2 border-dashed border-zinc-700 rounded-xl flex items-center justify-center
+           text-zinc-500 hover:border-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer;
+  }
+
+  /* 태그 뱃지 */
+  .tag-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  /* 텍스트 줄임 (여러 줄) */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 애니메이션 딜레이 */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+}
